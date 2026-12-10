@@ -96,11 +96,13 @@ function validateEmail() {
 // Validates length of message
 function validateTextMessage() {
     const len = textMessage.value.length;
+    const minValue = 20
+    const maxValue = 40
 
-    if(len < 20) {
-        showError(textMessage, 3, len + "/20 characters");
+    if(len > maxValue || len < minValue) {
+        showError(textMessage, 3, len + "/" + maxValue + "characters");
         return false;
     }
-    showSuccess(textMessage, 3, len + "/20 characters");
+    showSuccess(textMessage, 3, len + "/" + maxValue + "characters");
     return true;
 }
